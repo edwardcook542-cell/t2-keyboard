@@ -6,7 +6,7 @@
     <string name="speech_external_settings">FUTO-Einstellungen öffnen</string>
     <string name="speech_external_install">Über F-Droid installieren</string>
     <string name="speech_futo_description">Zum Diktieren wechselt Plektra zu FUTO. FUTO erhält Zugriff auf das aktuelle Textfeld und verarbeitet deine Stimme auf dem Gerät.</string>
-    <string name="app_name">Plektra</string>
+    <string name="app_name">T2 Keyboard</string>
     <string name="input_method_name">Plektra</string>
     <string name="input_method_name_en">English</string>
     <string name="input_method_name_it">Italiano</string>

@@ -203,27 +203,11 @@ class MainActivity : LocalizedComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Check if tutorial has been completed
-        if (!SettingsManager.isTutorialCompleted(this)) {
-            val intent = Intent(this, TutorialActivity::class.java)
-            startActivity(intent)
+        if (!intent.getBooleanExtra("t2.diagnostics", false)) {
+            startActivity(Intent(this, SettingsActivity::class.java))
             finish()
             return
         }
-
-        if (SettingsManager.shouldShowWhatsNew(this, BuildConfig.VERSION_NAME)) {
-            val intent = Intent(this, TutorialActivity::class.java).apply {
-                putExtra(TutorialActivity.EXTRA_UPDATE_TUTORIAL, true)
-            }
-            startActivity(intent)
-            finish()
-            return
-        }
-
-        if (shouldUseGithubUpdateChecks(this)) {
-            UpdateCheckWorker.schedule(applicationContext)
-        }
-        rocks.pkb.plektra.training.TypingTrainingReminderWorker.schedule(applicationContext)
 
         enableEdgeToEdge()
         setContent {
@@ -456,7 +440,7 @@ fun KeyboardSetupScreen(
     // timer: enabledInputMethodList makes system_server run AppsFilter against every other
     // installed keyboard, which logged a BLOCKED interaction per package every 2 s.
     CheckImeStatusWhileStarted {
-        checkImeStatus(context) { enabled, selected ->
+        checkKeyboardSetupStatus(context) { enabled, selected ->
             isPlektraEnabled = enabled
             isPlektraSelected = selected
         }
@@ -1331,7 +1315,7 @@ internal fun buildKeyboardDebugReport(
  * Checks if Plektra IME is enabled and selected.
  * Uses InputMethodManager for Android 14+ compatibility.
  */
-private fun checkImeStatus(
+internal fun checkKeyboardSetupStatus(
     context: Context,
     callback: (enabled: Boolean, selected: Boolean) -> Unit
 ) {

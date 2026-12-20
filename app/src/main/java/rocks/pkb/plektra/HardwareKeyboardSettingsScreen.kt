@@ -1,36 +1,11 @@
 package rocks.pkb.plektra
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Keyboard
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuAnchorType
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -39,11 +14,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import rocks.pkb.plektra.backlight.KeyboardBacklightFeature
 import rocks.pkb.plektra.inputmethod.DeviceSpecific
@@ -117,17 +90,9 @@ private fun HardwareKeyboardListScreen(
     onDeviceSymLayerEditor: () -> Unit
 ) {
     val context = LocalContext.current
-    var selectedProfile by remember {
-        mutableStateOf(SettingsManager.getPhysicalKeyboardProfileOverride(context))
-    }
-    var profileMenuExpanded by remember { mutableStateOf(false) }
-    var currencySymbol by remember {
-        mutableStateOf(SettingsManager.getPhysicalKeyboardCurrencySymbol(context))
-    }
     var titan2LayoutEnabled by remember {
         mutableStateOf(SettingsManager.isTitan2LayoutEnabled(context))
     }
-    val detectedProfile = detectedHardwareKeyboardLabels()
 
     Scaffold(
         topBar = {
@@ -139,86 +104,6 @@ private fun HardwareKeyboardListScreen(
                 .fillMaxWidth()
                 .padding(paddingValues)
         ) {
-            Text(
-                text = stringResource(R.string.hardware_keyboards_description),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
-            )
-
-            SettingsSectionDivider(stringResource(R.string.hardware_keyboard_detected_device_title))
-
-            Text(
-                text = stringResource(R.string.hardware_keyboard_detected_device_summary, DeviceSpecific.deviceName(), detectedProfile),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
-            )
-            Text(
-                text = stringResource(R.string.hardware_keyboard_device_bound),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
-            )
-
-            SettingsSectionDivider(stringResource(R.string.hardware_keyboard_curated_profiles_title))
-
-            val selectedProfileLabel = hardwareKeyboardProfiles
-                .firstOrNull { it.first == selectedProfile }
-                ?.let { stringResource(it.second) }
-                ?: stringResource(R.string.keyboard_profile_option_auto)
-            ExposedDropdownMenuBox(
-                expanded = profileMenuExpanded,
-                onExpandedChange = { profileMenuExpanded = it },
-                modifier = Modifier.settingRow("hardware.profile").padding(horizontal = 16.dp, vertical = 4.dp)
-            ) {
-                OutlinedTextField(
-                    value = selectedProfileLabel,
-                    onValueChange = {},
-                    readOnly = true,
-                    label = { Text(stringResource(R.string.hardware_keyboard_profile_select_label)) },
-                    trailingIcon = {
-                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = profileMenuExpanded)
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .menuAnchor(MenuAnchorType.PrimaryNotEditable)
-                )
-                ExposedDropdownMenu(
-                    expanded = profileMenuExpanded,
-                    onDismissRequest = { profileMenuExpanded = false }
-                ) {
-                    hardwareKeyboardProfiles.forEach { (profile, labelRes) ->
-                        DropdownMenuItem(
-                            text = { Text(stringResource(labelRes)) },
-                            onClick = {
-                                selectedProfile = profile
-                                SettingsManager.setPhysicalKeyboardProfileOverride(context, profile)
-                                profileMenuExpanded = false
-                            }
-                        )
-                    }
-                }
-            }
-
-            Text(
-                text = if (selectedProfile == "auto") {
-                    stringResource(R.string.keyboard_profile_override_auto_description, detectedProfile)
-                } else {
-                    stringResource(R.string.keyboard_profile_override_manual_description)
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
-            )
-
-            SettingsSectionDivider(stringResource(R.string.hardware_keyboard_custom_profiles_title))
-            Text(
-                text = stringResource(R.string.hardware_keyboard_custom_profiles_empty),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
-            )
             HardwareKeyboardNavigationRow(
                 title = stringResource(R.string.alt_key_editor_title),
                 linkId = "hardware.alt_editor",
@@ -228,7 +113,6 @@ private fun HardwareKeyboardListScreen(
                 onClick = onDeviceSymLayerEditor
             )
 
-            SettingsSectionDivider(stringResource(R.string.hardware_keyboard_behavior_title))
 
             // Mircea Horea IONICĂ (mionica), pastiera 3a43af1132; selected device profile.
             val profile = SettingsManager.getPhysicalKeyboardProfileOverride(context)
@@ -251,64 +135,10 @@ private fun HardwareKeyboardListScreen(
                 SettingsSectionDivider(stringResource(R.string.keyboard_backlight_section_title))
                 KeyboardBacklightSection()
             }
-            if (DeviceSpecific.hasBlackberryKeyboard(profile)) {
-                HardwareKeyboardSectionTitle(stringResource(R.string.keyboard_currency_symbol_title))
-                Text(
-                    text = stringResource(R.string.keyboard_currency_symbol_description),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
-                )
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .settingRow("hardware.currency").padding(horizontal = 12.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    SettingsManager.physicalKeyboardCurrencySymbols().forEach { symbol ->
-                        Surface(
-                            modifier = Modifier
-                                .weight(1f)
-                                .clickable {
-                                    currencySymbol = symbol
-                                    SettingsManager.setPhysicalKeyboardCurrencySymbol(context, symbol)
-                                },
-                            color = if (currencySymbol == symbol) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.surface
-                            },
-                            shape = MaterialTheme.shapes.small
-                        ) {
-                            Text(
-                                text = symbol,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = if (currencySymbol == symbol) {
-                                    MaterialTheme.colorScheme.onPrimaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                                modifier = Modifier.padding(vertical = 12.dp),
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                            )
-                        }
-                    }
-                }
-            }
         }
     }
 }
 
-@Composable
-private fun HardwareKeyboardSectionTitle(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        fontWeight = FontWeight.Medium,
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-    )
-}
 
 @Composable
 private fun HardwareKeyboardNavigationRow(

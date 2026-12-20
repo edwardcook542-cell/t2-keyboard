@@ -182,7 +182,9 @@ class InputDeviceSettingLinkTest {
                 }
             }
         }
-        assertEquals(KeyboardsDevicesDestination.BuiltIn, requireNotNull(SettingLinkRegistry.byId("hardware.profile")).route.keyboardsDevicesDestination)
+        assertEquals(null, SettingLinkRegistry.byId("hardware.profile"))
+        assertEquals(null, SettingLinkRegistry.byId("hardware.currency"))
+        assertEquals(KeyboardsDevicesDestination.BuiltIn, requireNotNull(SettingLinkRegistry.byId("hardware.alt_editor")).route.keyboardsDevicesDestination)
         assertEquals(KeyboardsDevicesDestination.PowerKeyboard, requireNotNull(SettingLinkRegistry.byId("clicks.buttons.red_button")).route.keyboardsDevicesDestination)
     }
 }

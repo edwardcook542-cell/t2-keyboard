@@ -211,7 +211,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "rocks.pkb.plektra"
+        applicationId = "uk.t2.keyboard"
         minSdk = 29
         targetSdk = 36
         versionCode = ciVersionCode ?: defaultVersionCode
@@ -288,8 +288,8 @@ android {
     productFlavors {
         create("stable") {
             dimension = "channel"
-            manifestPlaceholders["appLabel"] = "Plektra"
-            manifestPlaceholders["imeLabel"] = "Plektra"
+            manifestPlaceholders["appLabel"] = "T2 Keyboard"
+            manifestPlaceholders["imeLabel"] = "T2 Keyboard"
             manifestPlaceholders["accessibilityServiceLabel"] = "@string/hardware_filter_label"
             manifestPlaceholders["appIcon"] = "@mipmap/ic_launcher"
             manifestPlaceholders["appRoundIcon"] = "@mipmap/ic_launcher_round"
@@ -300,7 +300,7 @@ android {
             buildConfigField("String", "RELEASE_CHANNEL", "\"stable\"")
             buildConfigField("String", "DISTRIBUTION_CHANNEL", "\"direct\"")
             buildConfigField("boolean", "IS_FDROID_BUILD", if (isFdroidBuild) "true" else "false")
-            buildConfigField("boolean", "ENABLE_GITHUB_UPDATE_CHECKS", if (isFdroidBuild) "false" else "true")
+            buildConfigField("boolean", "ENABLE_GITHUB_UPDATE_CHECKS", "false")
             val storePath = signingProp("storeFile", "PLEKTRA_KEYSTORE_PATH")
             val storePass = signingProp("storePassword", "PLEKTRA_KEYSTORE_PASSWORD")
             val alias = signingProp("keyAlias", "PLEKTRA_KEY_ALIAS")
@@ -321,8 +321,8 @@ android {
                 versionCode = nightlyVersionCode
             }
             versionNameSuffix = nightlyVersionNameSuffix
-            manifestPlaceholders["appLabel"] = "Plektra Nightly"
-            manifestPlaceholders["imeLabel"] = "Plektra Nightly"
+            manifestPlaceholders["appLabel"] = "T2 Keyboard Nightly"
+            manifestPlaceholders["imeLabel"] = "T2 Keyboard Nightly"
             manifestPlaceholders["accessibilityServiceLabel"] = "@string/hardware_filter_label_nightly"
             manifestPlaceholders["appIcon"] = "@mipmap/ic_launcher_nightly"
             manifestPlaceholders["appRoundIcon"] = "@mipmap/ic_launcher_nightly_round"
@@ -333,7 +333,7 @@ android {
             buildConfigField("String", "RELEASE_CHANNEL", "\"nightly\"")
             buildConfigField("String", "DISTRIBUTION_CHANNEL", "\"direct\"")
             buildConfigField("boolean", "IS_FDROID_BUILD", if (isFdroidBuild) "true" else "false")
-            buildConfigField("boolean", "ENABLE_GITHUB_UPDATE_CHECKS", if (isFdroidBuild) "false" else "true")
+            buildConfigField("boolean", "ENABLE_GITHUB_UPDATE_CHECKS", "false")
             val storePath = signingProp("nightlyStoreFile", "PLEKTRA_NIGHTLY_KEYSTORE_PATH")
             val storePass = signingProp("nightlyStorePassword", "PLEKTRA_NIGHTLY_KEYSTORE_PASSWORD")
             val alias = signingProp("nightlyKeyAlias", "PLEKTRA_NIGHTLY_KEY_ALIAS")
@@ -350,8 +350,8 @@ android {
         create("playStable") {
             dimension = "channel"
             applicationIdSuffix = ".unsovereign"
-            manifestPlaceholders["appLabel"] = "Plektra"
-            manifestPlaceholders["imeLabel"] = "Plektra"
+            manifestPlaceholders["appLabel"] = "T2 Keyboard"
+            manifestPlaceholders["imeLabel"] = "T2 Keyboard"
             manifestPlaceholders["accessibilityServiceLabel"] = "@string/hardware_filter_label"
             manifestPlaceholders["appIcon"] = "@mipmap/ic_launcher"
             manifestPlaceholders["appRoundIcon"] = "@mipmap/ic_launcher_round"
@@ -372,8 +372,8 @@ android {
                 versionCode = nightlyVersionCode
             }
             versionNameSuffix = nightlyVersionNameSuffix
-            manifestPlaceholders["appLabel"] = "Plektra Nightly"
-            manifestPlaceholders["imeLabel"] = "Plektra Nightly"
+            manifestPlaceholders["appLabel"] = "T2 Keyboard Nightly"
+            manifestPlaceholders["imeLabel"] = "T2 Keyboard Nightly"
             manifestPlaceholders["accessibilityServiceLabel"] = "@string/hardware_filter_label_nightly"
             manifestPlaceholders["appIcon"] = "@mipmap/ic_launcher_nightly"
             manifestPlaceholders["appRoundIcon"] = "@mipmap/ic_launcher_nightly_round"

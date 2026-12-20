@@ -5,7 +5,7 @@
     <string name="speech_external_settings">Open FUTO settings</string>
     <string name="speech_external_install">Install via F-Droid</string>
     <string name="speech_futo_description">Plektra switches to FUTO for dictation. FUTO gets access to the current text field and processes speech on your device.</string>
-    <string name="app_name">Plektra</string>
+    <string name="app_name">T2 Keyboard</string>
     <string name="input_method_name">Plektra</string>
     <string name="input_method_name_en">English</string>
     <string name="input_method_name_it">Italiano</string>
@@ -185,7 +185,7 @@
     <string name="open_keyboard_settings">Open Keyboard Settings</string>
     
     <!-- Main Activity - Enable/Select IME -->
-    <string name="enable_plektra">Enable Plektra</string>
+    <string name="enable_plektra">Enable T2 Keyboard</string>
     <string name="plektra_not_enabled">Plektra is not enabled</string>
     <string name="choose_input_method">Choose input method</string>
     <string name="plektra_not_selected">Plektra is not selected</string>
@@ -339,7 +339,7 @@
     <string name="alt_binding_description">SYM mapping triggered by Alt; SYM cycle stays independent</string>
     <string name="alt_binding_current_device">Device SYM Layer, Current input source</string>
     <string name="alt_binding_first_key_layer">First key layer in SYM order</string>
-    <string name="modifiers_title">Modifiers</string>
+    <string name="modifiers_title">Modifier keys</string>
     <string name="modifiers_description">SYM layers, long press, modifier behaviour, and indicators</string>
     <string name="modifiers_section_sym">SYM</string>
     <string name="modifiers_section_long_press">Long press</string>
@@ -460,7 +460,7 @@
     <string name="keyboard_profile_option_mp01">Minimal Phone (MP01)</string>
     <string name="keyboard_currency_symbol_title">Currency Symbol</string>
     <string name="keyboard_currency_symbol_description">Symbol inserted by dedicated hardware currency keys.</string>
-    <string name="hardware_keyboards_title">Built-in Keyboards</string>
+    <string name="hardware_keyboards_title">Titan 2 layout and Alt symbols</string>
     <string name="hardware_keyboards_description">Device-bound profiles for keyboards built into or permanently attached to this phone.</string>
     <string name="hardware_keyboard_detected_device_title">Detected device</string>
     <string name="hardware_keyboard_detected_device_summary">%1$s, %2$s</string>
@@ -683,8 +683,8 @@
     <string name="hardware_profile_key_events_description">Capture and normalize model-specific scan codes and modifiers.</string>
     <string name="hardware_profile_device_controls_title">Device controls</string>
     <string name="hardware_profile_device_controls_description">Expose model-specific controls if the hardware provides them.</string>
-    <string name="alt_key_editor_title">Device SYM Layer Editor</string>
-    <string name="alt_key_editor_summary">Create custom profiles or clone a curated profile as a template. Formerly Alt Key Editor.</string>
+    <string name="alt_key_editor_title">Edit symbol keys</string>
+    <string name="alt_key_editor_summary">Choose which symbols each key types. Start with a copy of an existing layout or make your own.</string>
     <string name="alt_key_editor_stub_description">Custom hardware profiles created here will be selectable alongside curated profiles.</string>
     <string name="alt_key_editor_create_section">Create profile</string>
     <string name="alt_key_editor_blank_profile_title">New blank profile</string>
@@ -730,7 +730,7 @@
     <string name="about_sbom_export">Export software bill of materials (CycloneDX JSON)</string>
     
     <!-- Launcher Shortcuts Section -->
-    <string name="starter_launcher_shortcuts_title">Plektra-QuickLauncher</string>
+    <string name="starter_launcher_shortcuts_title">App shortcuts</string>
     <string name="starter_launcher_shortcuts_description">Quick launching, SYM shortcuts, and launcher key assignments</string>
     <string name="starter_launcher_shortcuts_intro">These settings share one launcher-key assignment list. Choose where Plektra should listen for those assigned keys.</string>
     <string name="launcher_shortcuts_title">Homescreen shortcuts</string>
@@ -799,7 +799,7 @@
     <string name="quick_launcher_animation_duration_value">%1$d ms</string>
     <string name="quick_launcher_cosmetic_title">Appearance</string>
     <string name="quick_launcher_cosmetic_description">Width, pill mode, shown command sources, favorites, aliases, and entry colors.</string>
-    <string name="keyboard_theme_title">Keyboard Theme</string>
+    <string name="keyboard_theme_title">Keyboard theme</string>
     <string name="keyboard_theme_description">Preset colors, keyboard preview, keys, dividers, and LEDs.</string>
     <string name="keyboard_theme_preset_title">Choose a preset</string>
     <string name="keyboard_theme_preview_title">Keyboard UI Preview</string>
@@ -955,7 +955,7 @@
     <string name="auto_correct_no_corrections_found">No corrections found</string>
     
     <!-- Nav Mode Settings -->
-    <string name="nav_mode_title">Nav Mode</string>
+    <string name="nav_mode_title">Navigation mode</string>
     <string name="nav_mode_guide_title">Nav Mode guide</string>
     <string name="nav_mode_guide_text">Nav Mode turns letter keys into navigation and shortcut keys. The result can differ by app because some apps understand Android editor actions, while others only react to real Ctrl shortcuts.
 
@@ -1068,7 +1068,7 @@ Each key can be configured as Keycode, Action, Native Ctrl, or None. Use overrid
     
     <!-- Variation Customization -->
     <string name="variation_customize_title">Customize Variations</string>
-    <string name="app_enter_behaviour_title">Enter key behaviour</string>
+    <string name="app_enter_behaviour_title">Enter key by app</string>
     <string name="app_enter_behaviour_description">Configure app-specific Enter and newline handling</string>
     <string name="app_enter_behaviour_enable_title">App-specific Enter behaviour</string>
     <string name="app_enter_behaviour_enable_description">Use Plektra overrides for selected messaging apps. Tested apps show the strategy Plektra actually uses.</string>
@@ -1181,13 +1181,13 @@ Each key can be configured as Keycode, Action, Native Ctrl, or None. Use overrid
     <string name="auto_correct_ricette_plektra_name">Ricette Plektra</string>
     
     <!-- Settings Categories -->
-    <string name="settings_category_text_input">Smart Features</string>
+    <string name="settings_category_text_input">Capitalisation, spacing and snippets</string>
     <string name="settings_category_accessibility">Accessibility</string>
-    <string name="settings_category_auto_correction">Auto-correction</string>
-    <string name="settings_category_customization">More Customization</string>
+    <string name="settings_category_auto_correction">Autocorrect and suggestions</string>
+    <string name="settings_category_customization">More keyboard options</string>
     <string name="settings_category_sounds">Sound &amp; Haptics</string>
     <string name="settings_sounds_description">Typing sounds, vibration, and sound pack import</string>
-    <string name="settings_category_advanced">Advanced</string>
+    <string name="settings_category_advanced">Advanced settings</string>
     <string name="settings_group_keyboard">Keyboard</string>
     <string name="settings_group_typing">Typing</string>
     <string name="settings_group_smart_features">Smart Features</string>
@@ -1361,7 +1361,7 @@ Each key can be configured as Keycode, Action, Native Ctrl, or None. Use overrid
     <string name="tutorial_t2e_open_settings">Open corner settings</string>
     <string name="tutorial_devs_choice_button">Dev\'s Choice</string>
     <string name="tutorial_devs_choice_applied">Dev\'s Choice settings applied.</string>
-    <string name="tutorial_page_enable_title">Enable Plektra</string>
+    <string name="tutorial_page_enable_title">Enable T2 Keyboard</string>
     <string name="tutorial_page_enable_description">Turn on Plektra in the list of keyboards.</string>
     <string name="tutorial_page_select_title">Select Plektra</string>
     <string name="tutorial_page_select_description">Make Plektra your active keyboard.</string>
@@ -1495,7 +1495,7 @@ Each key can be configured as Keycode, Action, Native Ctrl, or None. Use overrid
     <string name="software_keyboard_modifier_key_ctrl">Ctrl</string>
     <string name="software_keyboard_modifier_key_alt">Alt</string>
 
-    <string name="titan2_layout_title">Titan 2 Layout Alignment</string>
+    <string name="titan2_layout_title">Align on-screen keys</string>
     <string name="titan2_layout_description">Align on-screen keyboard with Titan 2 physical keys</string>
 
     <!-- Backup & Restore -->
@@ -1516,7 +1516,7 @@ Each key can be configured as Keycode, Action, Native Ctrl, or None. Use overrid
     <string name="dip_unit">DIP</string>
     
     <!-- Custom Input Styles -->
-    <string name="custom_input_styles_title">Input Languages</string>
+    <string name="custom_input_styles_title">Typing languages</string>
     <string name="keyboards_devices_title">Keyboards &amp; Devices</string>
     <string name="keyboard_switching_section_title">Automatic switching</string>
     <string name="keyboard_switching_auto_title">Automatic keyboard switching</string>
@@ -1721,7 +1721,7 @@ Each key can be configured as Keycode, Action, Native Ctrl, or None. Use overrid
     <string name="trackpad_debug_service_description">Displays trackpad events in a small overlay for debugging purposes</string>
 
     <!-- Status Bar Buttons Configuration -->
-    <string name="status_bar_buttons_title">Keyboard bar</string>
+    <string name="status_bar_buttons_title">Suggestions and toolbar buttons</string>
     <string name="status_bar_buttons_description">Suggestions, menu buttons, LEDs and profiles</string>
     <string name="status_bar_style_section">Keyboard bar presentation</string>
     <string name="extended_status_bar_title">Full keyboard bar</string>
@@ -1930,7 +1930,7 @@ Each key can be configured as Keycode, Action, Native Ctrl, or None. Use overrid
     <string name="keyboard_bar_suggestions_first">Suggestions above variations and menu</string>
     <string name="keyboard_bar_actions_first">Variations and menu above suggestions</string>
     <string name="keyboard_bar_shared">Combined row</string>
-    <string name="keyboard_bar_geometry">Display geometry</string>
+    <string name="keyboard_bar_geometry">Size and spacing</string>
     <string name="keyboard_bar_preview">Preview, top to bottom</string>
     <string name="keyboard_bar_empty">No persistent bar below the app</string>
     <string name="keyboard_bar_active_normal">Currently active: Normal</string>
@@ -1961,7 +1961,7 @@ Each key can be configured as Keycode, Action, Native Ctrl, or None. Use overrid
     <string name="keyboard_bar_corner_size">Corner size</string>
 
     <!-- Cloud speech recognition -->
-    <string name="speech_settings_title">Voice input</string>
+    <string name="speech_settings_title">Voice typing</string>
     <string name="speech_settings_summary">Android, OpenRouter or OpenAI</string>
     <string name="speech_provider_title">Provider</string>
     <string name="speech_provider_system">Android</string>
@@ -2094,7 +2094,7 @@ Each key can be configured as Keycode, Action, Native Ctrl, or None. Use overrid
     <string name="emoji_picker_extras_title">Text symbols and kaomoji in the emoji picker</string>
 
     <!-- App appearance settings -->
-    <string name="app_appearance_title">Appearance</string>
+    <string name="app_appearance_title">App appearance</string>
     <string name="app_appearance_description">Layout style, theme mode, dark surfaces, and dynamic colors</string>
     <string name="app_appearance_mode_title">Theme mode</string>
     <string name="app_appearance_mode_description">Follow device theme or stay light or dark.</string>
@@ -2288,4 +2288,16 @@ Each key can be configured as Keycode, Action, Native Ctrl, or None. Use overrid
     <string name="app_appearance_urbanist_font_title">Urbanist typeface</string>
     <string name="app_appearance_urbanist_font_description">Geometric typeface for app and keyboard text, drawn slightly wider. Off: system font.</string>
     <string name="kw_app_appearance_urbanist_font">font, typeface, urbanist, text, letters</string>
+    <string name="t2_physical">Physical keys</string>
+    <string name="t2_physical_summary">Layout, Alt, Shift and navigation</string>
+    <string name="t2_typing">Typing</string>
+    <string name="t2_typing_summary">Suggestions, corrections and languages</string>
+    <string name="t2_bar">Keyboard bar</string>
+    <string name="t2_bar_summary">Buttons, colours and size</string>
+    <string name="t2_system">App and system</string>
+    <string name="t2_system_summary">Appearance, accessibility and diagnostics</string>
+    <string name="t2_diagnostics">Test keys and view diagnostics</string>
+    <string name="t2_active">Active</string>
+    <string name="t2_select">Select keyboard</string>
+    <string name="t2_enable">Enable keyboard</string>
 </resources>
