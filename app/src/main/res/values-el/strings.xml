@@ -1963,4 +1963,18 @@ QWERTZ σε φυσικό QWERTY
     <string name="tutorial_t2e_description">Δύο ρυθμίσεις προσαρμόζουν το Plektra στη στρογγυλεμένη οθόνη.</string>
     <string name="tutorial_t2e_open_settings">Άνοιγμα ρυθμίσεων γωνιών</string>
     <string name="tutorial_t2e_title">Titan 2 Elite</string>
+    <string name="t2_physical">Φυσικά πλήκτρα</string>
+    <string name="t2_physical_summary">Διάταξη, Alt, Shift και πλοήγηση</string>
+    <string name="t2_typing">Πληκτρολόγηση</string>
+    <string name="t2_typing_summary">Προτάσεις, διορθώσεις και γλώσσες</string>
+    <string name="t2_bar">Γραμμή πληκτρολογίου</string>
+    <string name="t2_bar_summary">Κουμπιά, χρώματα και μέγεθος</string>
+    <string name="t2_system">Εφαρμογή και σύστημα</string>
+    <string name="t2_system_summary">Εμφάνιση, προσβασιμότητα και διαγνωστικά</string>
+    <string name="t2_diagnostics">Δοκιμή πλήκτρων και προβολή διαγνωστικών</string>
+    <string name="t2_active">Ενεργό</string>
+    <string name="t2_select">Επιλογή πληκτρολογίου</string>
+    <string name="t2_enable">Ενεργοποίηση πληκτρολογίου</string>
+    <string name="keyboard_bar_geometry">Μέγεθος και αποστάσεις</string>
+    <string name="speech_settings_title">Φωνητική πληκτρολόγηση</string>
 </resources>

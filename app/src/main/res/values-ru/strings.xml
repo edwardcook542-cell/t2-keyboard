@@ -1131,4 +1131,22 @@ Nav Mode использует физическое положение клави
     <string name="tutorial_t2e_description">Две настройки адаптируют Plektra к скруглённому экрану.</string>
     <string name="tutorial_t2e_open_settings">Открыть настройки углов</string>
     <string name="tutorial_t2e_title">Titan 2 Elite</string>
+    <string name="t2_physical">Физические клавиши</string>
+    <string name="t2_physical_summary">Раскладка, Alt, Shift и навигация</string>
+    <string name="t2_typing">Ввод текста</string>
+    <string name="t2_typing_summary">Подсказки, исправления и языки</string>
+    <string name="t2_bar">Панель клавиатуры</string>
+    <string name="t2_bar_summary">Кнопки, цвета и размер</string>
+    <string name="t2_system">Приложение и система</string>
+    <string name="t2_system_summary">Внешний вид, специальные возможности и диагностика</string>
+    <string name="t2_diagnostics">Проверить клавиши и посмотреть диагностику</string>
+    <string name="t2_active">Активна</string>
+    <string name="t2_select">Выбрать клавиатуру</string>
+    <string name="t2_enable">Включить клавиатуру</string>
+    <string name="keyboard_bar_geometry">Размер и интервалы</string>
+    <string name="speech_settings_title">Голосовой ввод</string>
+    <string name="modifiers_title">Клавиши-модификаторы</string>
+    <string name="hardware_keyboards_title">Раскладка Titan 2 и символы Alt</string>
+    <string name="alt_key_editor_title">Настроить клавиши символов</string>
+    <string name="alt_key_editor_summary">Выберите, какие символы вводит каждая клавиша. Скопируйте существующую раскладку или создайте свою.</string>
 </resources>

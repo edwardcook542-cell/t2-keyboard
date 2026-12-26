@@ -1129,4 +1129,22 @@ Cada tecla puede configurarse como Keycode, Acción, Native Ctrl o Ninguno. Usa 
     <string name="tutorial_t2e_description">Dos ajustes adaptan Plektra a la pantalla redondeada.</string>
     <string name="tutorial_t2e_open_settings">Abrir ajustes de esquinas</string>
     <string name="tutorial_t2e_title">Titan 2 Elite</string>
+    <string name="t2_physical">Teclas físicas</string>
+    <string name="t2_physical_summary">Distribución, Alt, Mayús y navegación</string>
+    <string name="t2_typing">Escritura</string>
+    <string name="t2_typing_summary">Sugerencias, correcciones e idiomas</string>
+    <string name="t2_bar">Barra del teclado</string>
+    <string name="t2_bar_summary">Botones, colores y tamaño</string>
+    <string name="t2_system">Aplicación y sistema</string>
+    <string name="t2_system_summary">Apariencia, accesibilidad y diagnóstico</string>
+    <string name="t2_diagnostics">Probar teclas y ver el diagnóstico</string>
+    <string name="t2_active">Activo</string>
+    <string name="t2_select">Seleccionar teclado</string>
+    <string name="t2_enable">Activar teclado</string>
+    <string name="keyboard_bar_geometry">Tamaño y espaciado</string>
+    <string name="speech_settings_title">Escritura por voz</string>
+    <string name="modifiers_title">Teclas modificadoras</string>
+    <string name="hardware_keyboards_title">Distribución del Titan 2 y símbolos de Alt</string>
+    <string name="alt_key_editor_title">Editar teclas de símbolos</string>
+    <string name="alt_key_editor_summary">Elige qué símbolos escribe cada tecla. Empieza con una copia de una distribución existente o crea una propia.</string>
 </resources>

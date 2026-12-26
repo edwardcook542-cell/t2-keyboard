@@ -1131,4 +1131,22 @@ Ctrl-ярлики застосунків із урахуванням розкл�
     <string name="tutorial_t2e_description">Два налаштування адаптують Plektra до заокругленого екрана.</string>
     <string name="tutorial_t2e_open_settings">Відкрити налаштування кутів</string>
     <string name="tutorial_t2e_title">Titan 2 Elite</string>
+    <string name="t2_physical">Фізичні клавіші</string>
+    <string name="t2_physical_summary">Розкладка, Alt, Shift і навігація</string>
+    <string name="t2_typing">Введення тексту</string>
+    <string name="t2_typing_summary">Підказки, виправлення та мови</string>
+    <string name="t2_bar">Панель клавіатури</string>
+    <string name="t2_bar_summary">Кнопки, кольори та розмір</string>
+    <string name="t2_system">Додаток і система</string>
+    <string name="t2_system_summary">Вигляд, спеціальні можливості й діагностика</string>
+    <string name="t2_diagnostics">Перевірити клавіші та переглянути діагностику</string>
+    <string name="t2_active">Активна</string>
+    <string name="t2_select">Вибрати клавіатуру</string>
+    <string name="t2_enable">Увімкнути клавіатуру</string>
+    <string name="keyboard_bar_geometry">Розмір та інтервали</string>
+    <string name="speech_settings_title">Голосове введення</string>
+    <string name="modifiers_title">Клавіші-модифікатори</string>
+    <string name="hardware_keyboards_title">Розкладка Titan 2 і символи Alt</string>
+    <string name="alt_key_editor_title">Налаштувати клавіші символів</string>
+    <string name="alt_key_editor_summary">Виберіть, які символи вводить кожна клавіша. Скопіюйте наявну розкладку або створіть власну.</string>
 </resources>

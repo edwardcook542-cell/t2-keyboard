@@ -1129,4 +1129,22 @@ Chaque touche peut être configurée comme Keycode, Action, Native Ctrl ou Aucun
     <string name="tutorial_t2e_description">Deux paramètres adaptent Plektra à l’écran arrondi.</string>
     <string name="tutorial_t2e_open_settings">Ouvrir les paramètres des coins</string>
     <string name="tutorial_t2e_title">Titan 2 Elite</string>
+    <string name="t2_physical">Touches physiques</string>
+    <string name="t2_physical_summary">Disposition, Alt, Maj et navigation</string>
+    <string name="t2_typing">Saisie</string>
+    <string name="t2_typing_summary">Suggestions, corrections et langues</string>
+    <string name="t2_bar">Barre du clavier</string>
+    <string name="t2_bar_summary">Boutons, couleurs et taille</string>
+    <string name="t2_system">Application et système</string>
+    <string name="t2_system_summary">Apparence, accessibilité et diagnostic</string>
+    <string name="t2_diagnostics">Tester les touches et afficher le diagnostic</string>
+    <string name="t2_active">Actif</string>
+    <string name="t2_select">Choisir le clavier</string>
+    <string name="t2_enable">Activer le clavier</string>
+    <string name="keyboard_bar_geometry">Taille et espacement</string>
+    <string name="speech_settings_title">Saisie vocale</string>
+    <string name="modifiers_title">Touches de modification</string>
+    <string name="hardware_keyboards_title">Disposition du Titan 2 et symboles Alt</string>
+    <string name="alt_key_editor_title">Modifier les touches de symboles</string>
+    <string name="alt_key_editor_summary">Choisissez les symboles saisis par chaque touche. Copiez une disposition existante ou créez la vôtre.</string>
 </resources>

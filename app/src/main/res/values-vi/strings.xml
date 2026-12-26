@@ -1125,4 +1125,22 @@ Mỗi phím có thể cấu hình là Keycode, Action, Native Ctrl hoặc None. 
     <string name="tutorial_t2e_description">Hai cài đặt giúp Plektra khớp với màn hình bo góc.</string>
     <string name="tutorial_t2e_open_settings">Mở cài đặt góc</string>
     <string name="tutorial_t2e_title">Titan 2 Elite</string>
+    <string name="t2_physical">Phím vật lý</string>
+    <string name="t2_physical_summary">Bố cục, Alt, Shift và điều hướng</string>
+    <string name="t2_typing">Nhập văn bản</string>
+    <string name="t2_typing_summary">Gợi ý, sửa lỗi và ngôn ngữ</string>
+    <string name="t2_bar">Thanh bàn phím</string>
+    <string name="t2_bar_summary">Nút, màu sắc và kích thước</string>
+    <string name="t2_system">Ứng dụng và hệ thống</string>
+    <string name="t2_system_summary">Giao diện, hỗ trợ tiếp cận và chẩn đoán</string>
+    <string name="t2_diagnostics">Kiểm tra phím và xem thông tin chẩn đoán</string>
+    <string name="t2_active">Đang hoạt động</string>
+    <string name="t2_select">Chọn bàn phím</string>
+    <string name="t2_enable">Bật bàn phím</string>
+    <string name="keyboard_bar_geometry">Kích thước và khoảng cách</string>
+    <string name="speech_settings_title">Nhập bằng giọng nói</string>
+    <string name="modifiers_title">Phím bổ trợ</string>
+    <string name="hardware_keyboards_title">Bố cục Titan 2 và ký hiệu Alt</string>
+    <string name="alt_key_editor_title">Chỉnh sửa phím ký hiệu</string>
+    <string name="alt_key_editor_summary">Chọn ký hiệu mà mỗi phím nhập vào. Bắt đầu bằng bản sao của một bố cục hiện có hoặc tự tạo bố cục riêng.</string>
 </resources>

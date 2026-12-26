@@ -2161,4 +2161,16 @@ Jede Taste kann als Keycode, Aktion, Native Ctrl oder Keine konfiguriert werden.
     <string name="app_appearance_urbanist_font_title">Schriftart Urbanist</string>
     <string name="app_appearance_urbanist_font_description">Geometrische Schrift für App- und Tastaturtexte, etwas breiter gesetzt. Aus: Systemschrift.</string>
     <string name="kw_app_appearance_urbanist_font">Schrift, Schriftart, Urbanist, Text, Buchstaben</string>
+    <string name="t2_physical">Physische Tasten</string>
+    <string name="t2_physical_summary">Layout, Alt, Umschalt und Navigation</string>
+    <string name="t2_typing">Texteingabe</string>
+    <string name="t2_typing_summary">Vorschläge, Korrekturen und Sprachen</string>
+    <string name="t2_bar">Tastaturleiste</string>
+    <string name="t2_bar_summary">Schaltflächen, Farben und Größe</string>
+    <string name="t2_system">App und System</string>
+    <string name="t2_system_summary">Darstellung, Bedienungshilfen und Diagnose</string>
+    <string name="t2_diagnostics">Tasten testen und Diagnose anzeigen</string>
+    <string name="t2_active">Aktiv</string>
+    <string name="t2_select">Tastatur auswählen</string>
+    <string name="t2_enable">Tastatur aktivieren</string>
 </resources>

@@ -1127,4 +1127,22 @@ Nav Mode-ը օգտագործում է ստեղնի ֆիզիկական դիրքը
     <string name="tutorial_t2e_description">Երկու կարգավորում Plektra-ն հարմարեցնում են կլորացված էկրանին։</string>
     <string name="tutorial_t2e_open_settings">Բացել անկյունների կարգավորումները</string>
     <string name="tutorial_t2e_title">Titan 2 Elite</string>
+    <string name="t2_physical">Ֆիզիկական ստեղներ</string>
+    <string name="t2_physical_summary">Դասավորություն, Alt, Shift և նավարկում</string>
+    <string name="t2_typing">Մուտքագրում</string>
+    <string name="t2_typing_summary">Առաջարկներ, ուղղումներ և լեզուներ</string>
+    <string name="t2_bar">Ստեղնաշարի գոտի</string>
+    <string name="t2_bar_summary">Կոճակներ, գույներ և չափ</string>
+    <string name="t2_system">Հավելված և համակարգ</string>
+    <string name="t2_system_summary">Տեսք, մատչելիություն և ախտորոշում</string>
+    <string name="t2_diagnostics">Փորձարկել ստեղները և դիտել ախտորոշման տվյալները</string>
+    <string name="t2_active">Ակտիվ է</string>
+    <string name="t2_select">Ընտրել ստեղնաշարը</string>
+    <string name="t2_enable">Միացնել ստեղնաշարը</string>
+    <string name="keyboard_bar_geometry">Չափ և միջակայք</string>
+    <string name="speech_settings_title">Ձայնային մուտքագրում</string>
+    <string name="modifiers_title">Փոփոխիչ ստեղներ</string>
+    <string name="hardware_keyboards_title">Titan 2-ի դասավորություն և Alt-ի նշաններ</string>
+    <string name="alt_key_editor_title">Խմբագրել նշանների ստեղները</string>
+    <string name="alt_key_editor_summary">Ընտրեք, թե որ նշաններն է մուտքագրում յուրաքանչյուր ստեղնը։ Պատճենեք առկա դասավորությունը կամ ստեղծեք ձերը։</string>
 </resources>

@@ -1181,7 +1181,7 @@ Each key can be configured as Keycode, Action, Native Ctrl, or None. Use overrid
     <string name="auto_correct_ricette_plektra_name">Ricette Plektra</string>
     
     <!-- Settings Categories -->
-    <string name="settings_category_text_input">Capitalisation, spacing and snippets</string>
+    <string name="settings_category_text_input">Capitalisation, spacing and text expansion</string>
     <string name="settings_category_accessibility">Accessibility</string>
     <string name="settings_category_auto_correction">Autocorrect and suggestions</string>
     <string name="settings_category_customization">More keyboard options</string>

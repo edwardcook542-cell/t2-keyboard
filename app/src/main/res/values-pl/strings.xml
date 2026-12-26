@@ -1131,4 +1131,22 @@ Każdy klawisz można skonfigurować jako Keycode, Akcja, Native Ctrl lub Brak. 
     <string name="tutorial_t2e_description">Dwa ustawienia dopasowują Plektra do zaokrąglonego ekranu.</string>
     <string name="tutorial_t2e_open_settings">Otwórz ustawienia rogów</string>
     <string name="tutorial_t2e_title">Titan 2 Elite</string>
+    <string name="t2_physical">Klawisze fizyczne</string>
+    <string name="t2_physical_summary">Układ, Alt, Shift i nawigacja</string>
+    <string name="t2_typing">Pisanie</string>
+    <string name="t2_typing_summary">Podpowiedzi, poprawki i języki</string>
+    <string name="t2_bar">Pasek klawiatury</string>
+    <string name="t2_bar_summary">Przyciski, kolory i rozmiar</string>
+    <string name="t2_system">Aplikacja i system</string>
+    <string name="t2_system_summary">Wygląd, dostępność i diagnostyka</string>
+    <string name="t2_diagnostics">Przetestuj klawisze i wyświetl diagnostykę</string>
+    <string name="t2_active">Aktywna</string>
+    <string name="t2_select">Wybierz klawiaturę</string>
+    <string name="t2_enable">Włącz klawiaturę</string>
+    <string name="keyboard_bar_geometry">Rozmiar i odstępy</string>
+    <string name="speech_settings_title">Pisanie głosowe</string>
+    <string name="modifiers_title">Klawisze modyfikujące</string>
+    <string name="hardware_keyboards_title">Układ klawiatury Titan 2 i symbole Alt</string>
+    <string name="alt_key_editor_title">Edytuj klawisze symboli</string>
+    <string name="alt_key_editor_summary">Wybierz symbole wpisywane przez każdy klawisz. Zacznij od kopii istniejącego układu lub utwórz własny.</string>
 </resources>
