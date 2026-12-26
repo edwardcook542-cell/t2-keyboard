@@ -436,12 +436,11 @@ class ClipboardHistoryTest {
         activity.setContentView(view) // Opening the history is the explicit retry.
         assertTrue(store.worker.pending > 0)
         store.settle()
-        layout(view)
+        layoutUntil(view, "the reloaded clip") { visibleTexts(view).contains("stored") }
 
         assertEquals(ClipboardHistoryManager.Status.READY, manager.uiState().status)
         assertEquals(listOf("stored"), texts(manager))
         assertEquals(listOf("stored"), store.rows().map { it.text })
-        assertTrue(visibleTexts(view).contains("stored"))
     }
 
     @Test
@@ -484,7 +483,7 @@ class ClipboardHistoryTest {
 
     @Test
     fun chunksSmallerThanOneCharacterReassembleTheExactText() {
-        val text = " x😀ä€".repeat(40) + " "
+        val text = "\u0000x😀ä€".repeat(40) + "\u0000"
         store.store(text, store.now)
         store.store("ok", store.now - 1)
 

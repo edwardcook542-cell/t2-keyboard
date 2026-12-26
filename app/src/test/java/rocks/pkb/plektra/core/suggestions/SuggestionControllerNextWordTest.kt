@@ -91,12 +91,7 @@ class SuggestionControllerNextWordTest {
     fun learnsBigramAndPredictsAfterSpace() {
         val controller = newController()
 
-        typeWord(controller, "ich")
-        pressSpace(controller)
-        typeWord(controller, "bin")
-        pressSpace(controller)
-        typeWord(controller, "ich")
-        pressSpace(controller)
+        learnAndRequestBigram(controller)
 
         val latest = waitForSuggestionCandidates("bin", "bar")
         assertEquals(listOf("bin", "bar"), latest.map { it.candidate })
@@ -107,12 +102,7 @@ class SuggestionControllerNextWordTest {
     @Test
     fun dictionaryReloadAtWordBoundaryKeepsNextWordPredictions() {
         val controller = newController()
-        typeWord(controller, "ich")
-        pressSpace(controller)
-        typeWord(controller, "bin")
-        pressSpace(controller)
-        typeWord(controller, "ich")
-        pressSpace(controller)
+        learnAndRequestBigram(controller)
         assertEquals(SuggestionKind.NEXT_WORD, waitForSuggestionCandidates("bin", "bar").first().kind)
 
         controller.reloadDictionaries()
@@ -158,15 +148,11 @@ class SuggestionControllerNextWordTest {
     fun typingLetterOverridesNextWordPredictions() {
         val controller = newController()
 
-        typeWord(controller, "ich")
-        pressSpace(controller)
-        typeWord(controller, "bin")
-        pressSpace(controller)
-        typeWord(controller, "ich")
-        pressSpace(controller)
+        learnAndRequestBigram(controller)
+        waitForSuggestionCandidates("bin", "bar", firstKind = SuggestionKind.NEXT_WORD)
         typeWord(controller, "b")
 
-        val latest = waitForSuggestionCandidates("bar")
+        val latest = waitForSuggestionCandidates("bar", firstKind = SuggestionKind.CURRENT_WORD)
         assertEquals(listOf("bar"), latest.map { it.candidate })
         assertEquals(SuggestionKind.CURRENT_WORD, latest.first().kind)
     }
@@ -357,12 +343,7 @@ class SuggestionControllerNextWordTest {
         fakeRepository.addTestEntry("dann", 210)
         val controller = newController()
 
-        typeWord(controller, "ich")
-        pressSpace(controller)
-        typeWord(controller, "bin")
-        pressSpace(controller)
-        typeWord(controller, "ich")
-        pressSpace(controller)
+        learnAndRequestBigram(controller)
 
         val latest = waitForSuggestionCandidates("bin", "ich", "dann")
         assertEquals(listOf("bin", "ich", "dann"), latest.map { it.candidate })
@@ -376,12 +357,7 @@ class SuggestionControllerNextWordTest {
         fakeRepository.addTestEntry("dann", 210)
         val controller = newController()
 
-        typeWord(controller, "ich")
-        pressSpace(controller)
-        typeWord(controller, "bin")
-        pressSpace(controller)
-        typeWord(controller, "ich")
-        pressSpace(controller)
+        learnAndRequestBigram(controller)
 
         assertEquals("bin", waitForSuggestionCandidates("bin", "ich", "dann").first().candidate)
         controller.dismissSuggestion("bin")
@@ -1000,19 +976,33 @@ class SuggestionControllerNextWordTest {
         }
     }
 
-    private fun waitForSuggestionCandidates(vararg candidates: String): List<SuggestionResult> {
+    private fun learnAndRequestBigram(controller: SuggestionController) {
+        typeWord(controller, "ich")
+        pressSpace(controller)
+        typeWord(controller, "bin")
+        pressSpace(controller)
+        controller.flushNextWordLearningForTests()
+        typeWord(controller, "ich")
+        pressSpace(controller)
+    }
+
+    private fun waitForSuggestionCandidates(
+        vararg candidates: String,
+        firstKind: SuggestionKind? = null
+    ): List<SuggestionResult> {
         val expected = candidates.toList()
         repeat(50) {
             shadowOf(Looper.getMainLooper()).idle()
             snapshots.lastOrNull()?.let { latest ->
-                if (latest.map { it.candidate } == expected) {
+                if (latest.map { it.candidate } == expected &&
+                    (firstKind == null || latest.firstOrNull()?.kind == firstKind)
+                ) {
                     return latest
                 }
             }
             Thread.sleep(10)
         }
-        shadowOf(Looper.getMainLooper()).idle()
-        return snapshots.last()
+        error("Timed out waiting for $expected (first kind $firstKind), last snapshot: ${snapshots.lastOrNull()}")
     }
 
     private fun pressSpace(controller: SuggestionController) {
