@@ -17,13 +17,13 @@ def check_contract(config, manifest, flavor, build_type, fdroid=False):
     nightly = 'nightly' in flavor.lower()
     play = flavor.startswith('play')
     accessibility = 'NoAccessibility' not in flavor
-    package = 'rocks.pkb.plektra' + ('.unsovereign' if play else '') + ('.nightly' if nightly else '')
+    package = 'uk.t2.keyboard' + ('.unsovereign' if play else '') + ('.nightly' if nightly else '')
     expected = {
         'APPLICATION_ID': package, 'BUILD_TYPE': build_type, 'FLAVOR': flavor,
         'RELEASE_CHANNEL': 'nightly' if nightly else 'stable',
         'DISTRIBUTION_CHANNEL': 'play' if play else 'direct',
         'IS_FDROID_BUILD': fdroid and not play,
-        'ENABLE_GITHUB_UPDATE_CHECKS': not (fdroid or play),
+        'ENABLE_GITHUB_UPDATE_CHECKS': False,
         'ENABLE_ACCESSIBILITY_SERVICE': accessibility,
         'APK_VARIANT': 'full' if accessibility else 'no-accessibility',
         'GITHUB_REPOSITORY': 'pkb-rocks/plektra',
@@ -39,7 +39,7 @@ def check_contract(config, manifest, flavor, build_type, fdroid=False):
         if manifest.get(ANDROID + key) != str(config[field]):
             raise ValueError(f'{flavor}: manifest {key} differs from BuildConfig')
     app = manifest.find('application')
-    label = 'Plektra Nightly' if nightly else 'Plektra'
+    label = 'T2 Keyboard Nightly' if nightly else 'T2 Keyboard'
     icon = '@mipmap/ic_launcher_nightly' if nightly else '@mipmap/ic_launcher'
     for key, value in [('label', label), ('icon', icon), ('roundIcon', icon + '_round')]:
         if app.get(ANDROID + key) != value:

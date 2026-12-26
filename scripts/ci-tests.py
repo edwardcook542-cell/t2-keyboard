@@ -255,8 +255,7 @@ def main():
         shutil.rmtree(result_dir)
     command = [str(ROOT / 'gradlew'), f':app:{task}', '--console=plain', '--max-workers=2']
     if filtered:
-        for name in expected:
-            command.extend(('--tests', name))
+        command.append('-Pplektra.testClasses=' + ','.join(expected))
     if args.fdroid:
         command.append('-PPLEKTRA_FDROID_BUILD=true')
     command.extend(args.gradle_arg)

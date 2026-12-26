@@ -110,8 +110,6 @@
       "rocks.pkb.plektra.SettingsFullscreenTest",
       "rocks.pkb.plektra.SettingsHeaderCutoutLayoutTest",
       "rocks.pkb.plektra.SettingsHeaderCutoutTest",
-      "rocks.pkb.plektra.SettingsHeadingColorTest",
-      "rocks.pkb.plektra.SettingsIconColorRenderTest",
       "rocks.pkb.plektra.SettingsPageTransitionTest",
       "rocks.pkb.plektra.ShareDestinationSettingsThreadTest",
       "rocks.pkb.plektra.SupportAndRecorderTest",

@@ -515,6 +515,12 @@ android {
             it.maxHeapSize = "2g"
             // In the full suite, shared Robolectric state can prevent later Compose tests from reaching idle.
             it.forkEvery = 24
+            // Filter before Gradle batches classes. --tests alone still forks empty batches.
+            providers.gradleProperty("plektra.testClasses").orNull?.let { classes ->
+                it.include(classes.split(',').map { name -> name.replace('.', '/') + ".class" })
+            }
+            // Keep each worker isolated and bound peak heap to two 2 GiB test JVMs.
+            it.maxParallelForks = minOf(2, gradle.startParameter.maxWorkerCount)
             it.inputs.property("requireAgeCli", providers.environmentVariable("PLEKTRA_REQUIRE_AGE_CLI").orElse("false"))
             // A new or changed acceptance bundle must invalidate cached JVM results.
             providers.environmentVariable("PLEKTRA_LM_BUNDLES_DIR").orNull?.let { dir ->

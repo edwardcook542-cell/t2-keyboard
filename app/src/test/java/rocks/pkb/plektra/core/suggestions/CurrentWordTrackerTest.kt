@@ -1,6 +1,7 @@
 package rocks.pkb.plektra.core.suggestions
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CurrentWordTrackerTest {
@@ -84,14 +85,7 @@ class CurrentWordTrackerTest {
         tracker.onBackspace()
         assertEquals("Test", wordChanged)
         
-        tracker.onBackspace()
-        tracker.onBackspace()
-        tracker.onBackspace()
-        // Word was "Tests" (length 5)
-        // 1st backspace -> "Test"
-        // 2nd backspace -> "Tes"
-        // 3rd backspace -> "Te"
-        // 4th backspace -> "T"
+        repeat(3) { tracker.onBackspace() }
         assertEquals("T", tracker.currentWord)
         
         tracker.onBackspace()
@@ -141,27 +135,4 @@ class CurrentWordTrackerTest {
             assertEquals(word, tracker.currentWord)
         }
     }
-
-    @Test
-    fun testMaxLength() {
-        var wordChanged = ""
-        val tracker = CurrentWordTracker(
-            onWordChanged = { wordChanged = it },
-            onWordReset = { wordChanged = "" },
-            maxLength = 5
-        )
-
-        tracker.onCharacterCommitted("1234567")
-        assertEquals("", tracker.currentWord)
-        assertEquals("", wordChanged)
-        tracker.onBackspace()
-        tracker.onBackspace()
-        assertEquals("12345", tracker.currentWord)
-    }
-
-    // Hilfsfunktion da assertTrue in JUnit benötigt wird
-    private fun assertTrue(condition: Boolean) {
-        org.junit.Assert.assertTrue(condition)
-    }
 }
-

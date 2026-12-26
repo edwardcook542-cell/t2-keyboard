@@ -37,6 +37,11 @@ class OnnxJniGuardTest(unittest.TestCase):
                 onnx.check_constructors(stripped)
 
 
+def selected_classes(command):
+    selection, = [arg for arg in command if arg.startswith('-Pplektra.testClasses=')]
+    return selection.split('=', 1)[1].split(',')
+
+
 class CatalogGuardTest(unittest.TestCase):
     def test_duplicate_stale_and_reserved_assignments_fail(self):
         found = {'unit': {'example.SampleTest': 'test'}, 'instrumented': {}}
@@ -71,7 +76,7 @@ class CatalogGuardTest(unittest.TestCase):
                 patch('sys.argv', ['ci-tests.py', 'run', '--topic', 'unsorted']):
             def execute(command, **kwargs):
                 self.assertEqual(['example.NewTest'],
-                                 [command[i + 1] for i, arg in enumerate(command) if arg == '--tests'])
+                                 selected_classes(command))
                 directory = Path(tmp) / 'app/build/test-results/testStableDebugUnitTest'
                 directory.mkdir(parents=True)
                 (directory / 'TEST-new.xml').write_text(
@@ -179,7 +184,7 @@ class CatalogGuardTest(unittest.TestCase):
                 patch.object(catalog.json, 'loads', return_value=curated), \
                 patch.object(catalog.subprocess, 'run') as run:
             def execute(command, **kwargs):
-                selected = [command[i + 1] for i, arg in enumerate(command) if arg == '--tests']
+                selected = selected_classes(command)
                 task = command[1].split(':')[-1]
                 directory = Path(tmp) / 'app/build/test-results' / task
                 directory.mkdir(parents=True)
@@ -193,7 +198,7 @@ class CatalogGuardTest(unittest.TestCase):
             cmd = run.call_args.args[0]
             self.assertEqual(
                 ['example.SpeechTest', 'example.EditTest', 'example.DebugOnlyTest'],
-                [cmd[i + 1] for i, arg in enumerate(cmd) if arg == '--tests'])
+                selected_classes(cmd))
 
             run.reset_mock()
             with patch('sys.argv', ['ci-tests.py', 'run', '--variant', 'NightlyRelease',
@@ -203,7 +208,7 @@ class CatalogGuardTest(unittest.TestCase):
             cmd = run.call_args.args[0]
             self.assertEqual(':app:testNightlyReleaseUnitTest', cmd[1])
             self.assertEqual(['example.SpeechTest'],
-                             [cmd[i + 1] for i, arg in enumerate(cmd) if arg == '--tests'])
+                             selected_classes(cmd))
 
 
 class LintGuardTest(unittest.TestCase):
@@ -410,17 +415,17 @@ class VariantContractTest(unittest.TestCase):
     def fixture(self):
         import xml.etree.ElementTree as ET
         config = {
-            'APPLICATION_ID': 'rocks.pkb.plektra', 'BUILD_TYPE': 'release', 'FLAVOR': 'stable',
+            'APPLICATION_ID': 'uk.t2.keyboard', 'BUILD_TYPE': 'release', 'FLAVOR': 'stable',
             'RELEASE_CHANNEL': 'stable', 'DISTRIBUTION_CHANNEL': 'direct',
-            'IS_FDROID_BUILD': False, 'ENABLE_GITHUB_UPDATE_CHECKS': True,
+            'IS_FDROID_BUILD': False, 'ENABLE_GITHUB_UPDATE_CHECKS': False,
             'ENABLE_ACCESSIBILITY_SERVICE': True, 'APK_VARIANT': 'full',
             'GITHUB_REPOSITORY': 'pkb-rocks/plektra', 'VERSION_NAME': '26.11', 'VERSION_CODE': 26110000,
         }
         manifest = ET.fromstring('''<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-            package="rocks.pkb.plektra" android:versionName="26.11" android:versionCode="26110000">
-            <application android:label="Plektra" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">
+            package="uk.t2.keyboard" android:versionName="26.11" android:versionCode="26110000">
+            <application android:label="T2 Keyboard" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">
             <service android:name="rocks.pkb.plektra.inputmethod.PhysicalKeyboardInputMethodService"
-                android:permission="android.permission.BIND_INPUT_METHOD" android:label="Plektra"/>
+                android:permission="android.permission.BIND_INPUT_METHOD" android:label="T2 Keyboard"/>
             <service android:name="rocks.pkb.plektra.inputmethod.ClicksLauncherButtonAccessibilityService"/>
             </application></manifest>''')
         for name, icon in [('OrangeLauncherAlias', 'ic_launcher'), ('OpenOrangeLauncherAlias', 'ic_launcher_open'),
@@ -436,7 +441,7 @@ class VariantContractTest(unittest.TestCase):
     def test_configuration_manifest_and_overlay_regressions_fail(self):
         config, manifest = self.fixture()
         variants.check_contract(config, manifest, 'stable', 'release')
-        for field, value in [('ENABLE_GITHUB_UPDATE_CHECKS', False), ('APPLICATION_ID', 'wrong'),
+        for field, value in [('ENABLE_GITHUB_UPDATE_CHECKS', True), ('APPLICATION_ID', 'wrong'),
                              ('ENABLE_ACCESSIBILITY_SERVICE', False), ('IS_FDROID_BUILD', True)]:
             with self.subTest(field=field), self.assertRaises(ValueError):
                 variants.check_contract(dict(config, **{field: value}), manifest, 'stable', 'release')

@@ -32,7 +32,6 @@ import rocks.pkb.plektra.inputmethod.ui.LightGuidePainter
 import rocks.pkb.plektra.inputmethod.ui.ModifierLedState
 import rocks.pkb.plektra.graphiteKeyboardThemePreset
 import rocks.pkb.plektra.toSettingsTheme
-import java.io.File
 import kotlin.math.roundToInt
 
 /**
@@ -81,14 +80,10 @@ class ContourShellTest {
             "shift-alt" to snapshot(suggestions, shiftOneShot = true, altLatch = true),
             "caps-ctrl-sym" to snapshot(suggestions, caps = true, ctrlOneShot = true, symPressed = true)
         )
-        val out = File("build/contour-render").apply { mkdirs() }
         val colors = mutableMapOf<String, List<Int>>()
         for ((label, status) in states) {
             val chrome = render(controller, status)
             assertTrue("The contour bar draws the hardware bar", chrome.contourShell.engaged)
-            val bitmap = Bitmap.createBitmap(chrome.width, chrome.height, Bitmap.Config.ARGB_8888)
-            Canvas(bitmap).apply { drawColor(Color.WHITE); chrome.draw(this) }
-            File(out, "$label.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
             colors[label] = ContourShell.TITAN_2_ELITE.indices.map(chrome.contourShell::segmentColor)
             if (label == "idle") assertGeometry(chrome)
         }
@@ -159,9 +154,6 @@ class ContourShellTest {
 
         val bitmap = Bitmap.createBitmap(chrome.width, chrome.height, Bitmap.Config.ARGB_8888)
         Canvas(bitmap).apply { drawColor(Color.WHITE); chrome.draw(this) }
-        File(File("build/contour-render").apply { mkdirs() }, "arc-shift-alt.png").outputStream().use {
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
-        }
         fun step(x: Int, y: Int): Int {
             val (here, above) = bitmap.getPixel(x, y) to bitmap.getPixel(x, y - 1)
             return maxOf(kotlin.math.abs(Color.red(here) - Color.red(above)), kotlin.math.abs(Color.green(here) - Color.green(above)),
@@ -255,7 +247,6 @@ class ContourShellTest {
             }
             extent(true).zip(extent(false)).forEach { (l, r) -> assertEquals("$label: both corners mirror", l, r, 2f) }
             assertGuidesOnlyOnPanel(chrome, controller, label)
-            saveRender(chrome, "corners-$label")
 
             // Back on the established chrome, every moved icon is where it was.
             SettingsManager.setKeyboardBarShell(activity, ContourShell.SHELL_ARC)
@@ -276,11 +267,6 @@ class ContourShellTest {
         val key = KeyboardBarRowGeometry.surfaces(chrome).map { bounds(chrome, it) }
             .filter { it.bottom >= snap.keyBottom - 1f }.minByOrNull { kotlin.math.abs(it.centerX() - chrome.width / 2) }!!
         val x = key.centerX()
-        // Zoomed crop of the key bottom for review.
-        val crop = Bitmap.createBitmap(bitmap, key.left - 12, key.bottom - 40, key.width() + 24, chrome.height - key.bottom + 40)
-        File("build/contour-render").apply { mkdirs() }.resolve("shadow-zoom.png").outputStream().use {
-            Bitmap.createScaledBitmap(crop, crop.width * 6, crop.height * 6, false).compress(Bitmap.CompressFormat.PNG, 100, it)
-        }
         val below = bitmap.getPixel(x, (snap.keyBottom + 2f).toInt())
         val panel = bitmap.getPixel(x, (snap.keyBottom + 10f * chrome.resources.displayMetrics.density).toInt().coerceAtMost(chrome.height - 1))
         assertTrue("The soft shadow continues below the key instead of ending at its edge",
@@ -303,7 +289,6 @@ class ContourShellTest {
         assertTrue("The straight edge stays free", cornerEnd < chrome.width * 0.2f)
         assertEquals("Shift lights", smoke.ledActive,
             shell.segmentColor(ContourShell.TITAN_2_ELITE.indexOfFirst { it.state == ModifierLedState.SHIFT }))
-        saveRender(chrome, "led-only-corners")
     }
 
     private fun ledOnlyController(shell: String): StatusBarController {
@@ -339,7 +324,6 @@ class ContourShellTest {
                 assertTrue("$label: guides with glow fit below the top, top ${points.minOf { it.y }}", points.minOf { it.y } - reach >= 0f)
                 assertTrue("$label: guides fit above the bottom", points.maxOf { it.y } + LightGuidePainter.GROOVE_SCALE * ContourShell.STROKE_DP * density / 2f <= height)
                 assertTrue("$label: the strip keeps the input region", chrome.ledOnlyReservedHeightPx!! < height)
-                saveRender(chrome, "led-only-${spacing}-${calibration.size}")
             }
         }
     }
@@ -407,7 +391,6 @@ class ContourShellTest {
                 val moved = ContourShell::class.java.getDeclaredField("yielded").apply { isAccessible = true }.get(chrome.contourShell) as Map<View, Any>
                 for (icon in moved.keys) assertEquals("$name: ${icon.javaClass.simpleName} keeps its scale", listOf(1f, 1f), listOf(icon.scaleX, icon.scaleY))
                 assertGuidesOnlyOnPanel(chrome, controller, name)
-                if (spacing == "roomy" && label in setOf("sym", "emoji")) saveRender(chrome, "corners-$label-$width")
             }
         }
     }
@@ -505,7 +488,6 @@ class ContourShellTest {
         val radius = KeyboardBarRowGeometry.surfaces(bottom).firstNotNullOf {
             (it.background as? rocks.pkb.plektra.inputmethod.statusbar.CurvedCornerButtonDrawable)?.cornerRadius
         }.roundToInt()
-        val out = File("build/contour-render").apply { mkdirs() }
         val snap = shell.snapshot!!
         for ((label, outer, innerLeft) in listOf(Triple("left", snap.leftKey, false), Triple("right", snap.rightKey, true))) {
             val rect = Rect().also(outer::roundOut)
@@ -522,11 +504,6 @@ class ContourShellTest {
                     if (!mask.contains(px, py) && lit.getPixel(px, py) != dark.getPixel(px, py)) glow++
                 }
                 if (edge == "top") assertTrue("$label key, inner top corner: the glow reaches the panel beside the rounding", glow > 0)
-                // Ten times enlarged, for a look at single pixels.
-                val half = 24
-                val crop = Bitmap.createBitmap(lit, (x - half).coerceIn(0, lit.width - 2 * half), (y - half).coerceIn(0, lit.height - 2 * half), 2 * half, 2 * half)
-                val zoom = Bitmap.createScaledBitmap(crop, crop.width * 10, crop.height * 10, false)
-                File(out, "glow-corner-$label-$edge.png").outputStream().use { zoom.compress(Bitmap.CompressFormat.PNG, 100, it) }
             }
         }
         shell.ledsVisible = true
@@ -736,7 +713,6 @@ class ContourShellTest {
             val neighbourFill = filled(neighbour) { !near(it, smoke.background) }
             val orange = filled(slim) { Color.red(it) - Color.blue(it) > 80 && Color.red(it) > 150 }
             assertTrue("Round $round: the active toggle shows the accent over most of its slot ($orange)", orange >= 0.6f)
-            saveRender(chrome, "slim-menu-round-$round")
             assertTrue("Round $round: the active toggle's surface covers $slimFill of its slot, the neighbour's $neighbourFill",
                 slimFill >= neighbourFill * 0.85f)
             // The icon keeps its size and is turned over by itself.
@@ -787,7 +763,6 @@ class ContourShellTest {
         val chrome = render(controller, snapshot(listOf("mor", "morgen", "morgens")))
         assertTrue(chrome.contourShell.engaged)
         assertBottomRowContour(chrome, chrome.contourShell.rows.first().view)
-        saveRender(chrome, "actions-first")
     }
 
     @Test
@@ -805,7 +780,6 @@ class ContourShellTest {
         assertEquals("The contour bar adds or removes no rows", legacyRows, visibleRows())
         assertTrue(chrome.contourShell.engaged)
         assertBottomRowContour(chrome, visibleRows().maxBy { chrome.indexOfChild(it) })
-        saveRender(chrome, "slim")
     }
 
     @Test
@@ -860,7 +834,6 @@ class ContourShellTest {
             assertEquals("Outer key bottom stays", bounds.bottom, drawn.bottom, 1.5f)
             assertTrue("The outer key follows the corner", if (left) drawn.left >= bounds.left else drawn.right <= bounds.right)
         }
-        saveRender(chrome, "software")
     }
 
     @Test
@@ -891,7 +864,6 @@ class ContourShellTest {
         for ((_, line) in snap.segments) assertTrue("No segment above the outer keys", line.points.all { it.y >= snap.leftKey.top })
         val keyTop = firstVisible.top + KeyboardBarRowGeometry.surfaces(chrome.contourShell.rows.last().view).minOf { it.top }
         assertTrue("No extra height above the row", keyTop <= 12f * chrome.resources.displayMetrics.density)
-        saveRender(chrome, "first-row")
     }
 
     @Test
@@ -956,21 +928,22 @@ class ContourShellTest {
         // Idling lets the test activity lay the chrome out at its window size; measure it as the IME does again.
         layout(chrome)
         assertEquals("$label: the chrome keeps its size", size, chrome.width to chrome.height)
-        val without = render(false)
-        val with = render(true)
-        chrome.contourShell.ledsVisible = true
+        // Read the two frames in bulk. Per-pixel JNI calls dominate this matrix on Robolectric.
+        fun Bitmap.pixels() = IntArray(width * height).also { getPixels(it, 0, width, 0, 0, width, height) }
+        val without = render(false).pixels()
+        val with = render(true).pixels()
         fun differs(a: Int, b: Int, limit: Int) = kotlin.math.abs(Color.red(a) - Color.red(b)) > limit ||
             kotlin.math.abs(Color.green(a) - Color.green(b)) > limit || kotlin.math.abs(Color.blue(a) - Color.blue(b)) > limit
         var overlap = 0
         var first: Pair<Int, Int>? = null
         var guide = 0
-        for (y in 0 until chrome.height) for (x in 0 until chrome.width) {
-            val base = without.getPixel(x, y)
-            val lit = with.getPixel(x, y)
+        for (i in without.indices) {
+            val base = without[i]
+            val lit = with[i]
             if (differs(lit, base, 40)) guide++
             // Content is anything that differs from the panel; the guides, glow included, must
             // leave it as it is.
-            if (differs(base, smoke.background, 12) && differs(lit, base, 12)) { overlap++; if (first == null) first = x to y }
+            if (differs(base, smoke.background, 12) && differs(lit, base, 12)) { overlap++; if (first == null) first = i % chrome.width to i / chrome.width }
         }
         assertTrue("$label: guides are drawn", guide > 0)
         assertEquals("$label: guides or glow change content pixels, first at $first", 0, overlap)
@@ -992,12 +965,6 @@ class ContourShellTest {
     }
 
     private fun bounds(root: View, v: View) = Rect(0, 0, v.width, v.height).also { (root as android.view.ViewGroup).offsetDescendantRectToMyCoords(v, it) }
-
-    private fun saveRender(chrome: ImeChromeLayout, label: String) {
-        val bitmap = Bitmap.createBitmap(chrome.width, chrome.height, Bitmap.Config.ARGB_8888)
-        Canvas(bitmap).apply { drawColor(Color.WHITE); chrome.draw(this) }
-        File(File("build/contour-render").apply { mkdirs() }, "$label.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-    }
 
     private fun assertGeometry(chrome: ImeChromeLayout) {
         val snap = chrome.contourShell.snapshot

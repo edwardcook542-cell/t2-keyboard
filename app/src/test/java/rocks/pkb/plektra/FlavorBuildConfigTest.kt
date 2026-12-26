@@ -12,11 +12,9 @@ class FlavorBuildConfigTest {
         assertTrue(BuildConfig.RELEASE_CHANNEL == "stable" || BuildConfig.RELEASE_CHANNEL == "nightly")
         assertTrue(BuildConfig.DISTRIBUTION_CHANNEL == "direct" || BuildConfig.DISTRIBUTION_CHANNEL == "play")
 
+        assertFalse(BuildConfig.ENABLE_GITHUB_UPDATE_CHECKS)
         if (BuildConfig.DISTRIBUTION_CHANNEL == "play") {
-            assertFalse(BuildConfig.ENABLE_GITHUB_UPDATE_CHECKS)
             assertTrue(BuildConfig.APPLICATION_ID.contains(".unsovereign"))
-        } else {
-            assertEquals(BuildConfig.IS_FDROID_BUILD, !BuildConfig.ENABLE_GITHUB_UPDATE_CHECKS)
         }
 
         if (BuildConfig.RELEASE_CHANNEL == "nightly") {

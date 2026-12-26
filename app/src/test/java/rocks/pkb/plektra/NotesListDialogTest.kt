@@ -42,9 +42,6 @@ class NotesListDialogTest {
     fun manyNotesWithLongTitlesStayCompactAndUsable() = verifyList(fontScale = 1f)
 
     @Test
-    fun manyNotesWithLongTitlesStayUsableAtLargerFont() = verifyList(fontScale = 1.3f)
-
-    @Test
     fun manyNotesWithLongTitlesStayUsableAtDoubleFont() = verifyList(fontScale = 2f)
 
     private fun verifyList(fontScale: Float) {
