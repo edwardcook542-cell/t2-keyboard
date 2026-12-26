@@ -89,7 +89,8 @@ class TrainingTests(TestCase):
         self.assertFalse(matches_excluded_phrase("Cet incroyable voyage reste inoubliable.", phrases))
 
     def test_evaluation_distinguishes_legacy_and_matching_exclusions(self):
-        from evaluate_lm import REG_PATH, sha256_file, verified_exclusions
+        from evaluate_lm import REG_PATH, verified_exclusions
+        from sanitize_and_export_onnx import sha256_file
         with TemporaryDirectory() as folder:
             cases = Path(folder) / "heldout.jsonl"
             cases.write_bytes(b"sample")

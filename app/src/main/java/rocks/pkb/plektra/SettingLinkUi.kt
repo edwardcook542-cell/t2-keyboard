@@ -55,7 +55,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -115,9 +119,14 @@ fun Modifier.settingRow(
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val outlineColor = MaterialTheme.colorScheme.tertiary
     val outlineAlpha = remember { Animatable(0f) }
+    // In keyboard mode, clearing focus alone can immediately refocus the list search.
+    val focusTarget = if (highlighted && onClick != null && LocalSettingsDetailRoot.current &&
+        LocalInputModeManager.current.inputMode == InputMode.Keyboard
+    ) remember { FocusRequester() } else null
     val serial = if (highlighted) LocalSettingLinkSerial.current else 0L
     LaunchedEffect(highlighted, serial) {
         if (highlighted) {
+            focusTarget?.requestFocus()
             bringIntoViewRequester.bringIntoView()
             // ~3 blinks over ~1.65 s; the screen clears the highlight after
             // 1.8 s, which fades the remaining outline out gently.
@@ -139,7 +148,7 @@ fun Modifier.settingRow(
         }
     }
 
-    val base = this
+    val base = (focusTarget?.let { focusRequester(it) } ?: this)
         .bringIntoViewRequester(bringIntoViewRequester)
         .drawWithContent {
             drawContent()

@@ -91,11 +91,15 @@ test("6-method Settings API lifecycle: search, describe, explain, plan, apply, r
   }
 });
 
-test("Concurrency stress test: >=20 simultaneous requests (reads, asks, and competing writes)", async () => {
+test("Four asks can overlap and only one competing write wins", async () => {
+  // Hold each ask until all four have entered the queue's read section.
+  let entered = 0;
+  let release;
+  const ready = new Promise((resolve) => { release = resolve; });
   const { server, baseUrl } = await startEphemeral({
     llmClient: async ({ question, recipes }) => {
-      // Simulate realistic 25ms async LLM latency so >=10 requests overlap in-flight
-      await new Promise((r) => setTimeout(r, 25));
+      if (++entered === 4) release();
+      await ready;
       return {
         answer: `Handled: ${question}`,
         proposedChanges: recipes[0]?.recommendedChanges ?? null
@@ -147,16 +151,22 @@ test("Concurrency stress test: >=20 simultaneous requests (reads, asks, and comp
 
 test("Queue backpressure returns 503 when maxQueueSize is exceeded", async () => {
   const queue = new RequestQueue({ maxConcurrentReads: 1, maxQueueSize: 2, requestTimeoutMs: 2000 });
+  let release;
+  const blocked = new Promise((resolve) => { release = resolve; });
   const { server, baseUrl } = await startEphemeral({
     queue,
     llmClient: async () => {
-      await new Promise((r) => setTimeout(r, 80));
+      await blocked;
       return { answer: "slow" };
     }
   });
   try {
     const burst = await Promise.all(
-      Array.from({ length: 6 }, () => post(baseUrl, "/api/ask", { question: "slim" }))
+      Array.from({ length: 6 }, async () => {
+        const response = await post(baseUrl, "/api/ask", { question: "slim" });
+        if (response.status === 503) release();
+        return response;
+      })
     );
     assert.ok(burst.some((r) => r.status === 503));
     assert.ok(burst.some((r) => r.status === 200));

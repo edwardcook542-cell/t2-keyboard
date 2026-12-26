@@ -52,6 +52,11 @@ class SettingLinkWarmStartTest {
         hasText(compose.activity.getString(R.string.settings_category_advanced)) and hasClickAction()
     )
 
+    private fun openAdvanced() {
+        row(R.string.t2_system).performScrollTo().performClick()
+        advancedCategory().performScrollTo().performClick()
+    }
+
     private fun deliver(id: String) {
         compose.activityRule.scenario.onActivity { activity ->
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(SettingLinkRegistry.buildLink(id)))
@@ -175,6 +180,7 @@ class SettingLinkWarmStartTest {
 
     @Test
     fun inputLanguagesShowsModelsFirstAndOpensTheDownloadTabDirectly() {
+        row(R.string.t2_typing).performScrollTo().performClick()
         compose.onNode(hasText(compose.activity.getString(R.string.custom_input_styles_title)) and hasClickAction())
             .performScrollTo().performClick()
         val models = row(R.string.installed_dictionaries_tab_models).assertIsDisplayed()
@@ -210,7 +216,7 @@ class SettingLinkWarmStartTest {
 
     @Test
     fun returningFromModelsKeepsCategoryAndScrollThenBackRevealsList() {
-        advancedCategory().performScrollTo().performClick()
+        openAdvanced()
         val training = row(R.string.typing_training_title)
         training.performScrollTo().assertIsDisplayed()
         val before = training.fetchSemanticsNode().boundsInRoot.top
@@ -253,7 +259,7 @@ class SettingLinkWarmStartTest {
         val previous = SettingsManager.getAppAppearancePreferences(activity).settingsFullscreen
         try {
             compose.runOnIdle { SettingsManager.setSettingsFullscreenEnabled(activity, true) }
-            advancedCategory().performScrollTo().performClick()
+            openAdvanced()
             compose.onNodeWithContentDescription(activity.getString(R.string.settings_search_hint)).performClick()
             val search = compose.onNode(hasSetTextAction())
             search.performTextInput("nav_mode")
@@ -270,13 +276,14 @@ class SettingLinkWarmStartTest {
     @Test
     @Config(qualifiers = "w840dp-h600dp")
     fun incomingDetailHighlightReleasesListFocusAndPreservesTheQuery() {
-        advancedCategory().performScrollTo().performClick()
+        openAdvanced()
+        compose.onNodeWithContentDescription(compose.activity.getString(R.string.settings_back_content_description)).performClick()
         val search = compose.onNode(hasSetTextAction())
         search.performClick().performTextInput("nav_mode")
         search.assertIsFocused()
         deliver("advanced.typing_training")
-        search.assertTextEquals("nav_mode").assertIsNotFocused()
         row(R.string.typing_training_title).assertIsDisplayed()
+        search.assertTextEquals("nav_mode").assertIsNotFocused()
         compose.runOnIdle { assertNull(shadowOf(compose.activity).nextStartedActivity) }
     }
 
@@ -308,6 +315,7 @@ class SettingLinkWarmStartTest {
     fun repeatSuggestionsLinkReturnsToActiveProfileAfterManualTabChange() {
         val activity = compose.activity
         val wasSlim = SettingsManager.getSlimModeActive(activity)
+        row(R.string.t2_bar).performScrollTo().performClick()
         row(R.string.status_bar_buttons_title).performScrollTo().performClick()
         compose.mainClock.autoAdvance = false
         try {
@@ -344,7 +352,7 @@ class SettingLinkWarmStartTest {
     }
 
     private fun checkRepeatedTrainingLink() {
-        advancedCategory().performScrollTo().performClick()
+        openAdvanced()
         withTrainingScrolledAway {
             deliver("advanced.typing_training")
             compose.mainClock.advanceTimeBy(700L)
@@ -355,7 +363,7 @@ class SettingLinkWarmStartTest {
 
     @Test
     fun reopeningAdvancedAfterBackDoesNotReplayTheTrainingLink() {
-        advancedCategory().performScrollTo().performClick()
+        openAdvanced()
         checkManualReopen {
             compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
         }
@@ -364,7 +372,7 @@ class SettingLinkWarmStartTest {
     @Test
     @Config(qualifiers = "w840dp-h600dp")
     fun reselectingAdvancedInTwoPanesDoesNotReplayTheTrainingLink() {
-        advancedCategory().performScrollTo().performClick()
+        openAdvanced()
         val other = compose.onNode(
             hasText(compose.activity.getString(R.string.settings_category_accessibility)) and hasClickAction()
         )
@@ -412,7 +420,7 @@ class SettingLinkWarmStartTest {
     }
 
     private fun checkTrainingHighlight() {
-        advancedCategory().performScrollTo().performClick()
+        openAdvanced()
         val training = row(R.string.typing_training_title)
         training.assertIsNotDisplayed()
         deliver("advanced.typing_training")

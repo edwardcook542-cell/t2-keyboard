@@ -249,6 +249,32 @@ export const SETTINGS_SPECS = [
     keywords: ["font", "size", "scale", "text", "bar"]
   },
   {
+    id: "bar.e_ink_mode",
+    storageKey: "e_ink_mode",
+    domain: "bar_appearance",
+    type: "string",
+    defaultValue: "auto",
+    validate: (value) => ["auto", "on", "off"].includes(value),
+    syncScope: "device_override",
+    backupPolicy: "include",
+    directBoot: true,
+    writeAccess: "user_and_api",
+    deepLinkId: "app_appearance.e_ink_mode",
+    title: "E-Ink mode",
+    summary: "Use the ePaper keyboard theme and disable keyboard animations and decorative redraws.",
+    keywords: ["e-ink", "eink", "epaper", "boox", "onyx", "animations", "refresh", "display"],
+    effectivenessRule: (stored, ctx) => {
+      if (stored !== "auto") return { effectiveValue: stored, isEffective: true, reason: null };
+      return {
+        effectiveValue: ctx.isEInkDevice ? "on" : "off",
+        isEffective: true,
+        reason: ctx.isEInkDevice
+          ? "Active automatically on a detected E-Ink device"
+          : "Inactive automatically because no E-Ink device was detected"
+      };
+    }
+  },
+  {
     id: "suggestions.enabled",
     storageKey: "suggestions_enabled",
     domain: "suggestions",
