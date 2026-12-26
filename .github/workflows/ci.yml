@@ -26,7 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          # Includes both parents of a PR merge and the usual single-push base.
+          fetch-depth: 2
       - name: Check test catalog and CI guards
         run: |
           python3 scripts/ci-tests.py check
@@ -37,11 +38,15 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           EVENT: ${{ github.event_name }}
         run: |
-          base="$BASE"
-          if ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
-            base=$(git rev-list --max-parents=0 HEAD | head -n 1)
+          # Selection only needs two trees, even for a multi-commit push.
+          if [[ "$BASE" =~ ^[0-9a-f]{40}$ && ! "$BASE" =~ ^0+$ ]] &&
+             (git cat-file -e "${BASE}^{commit}" 2>/dev/null ||
+              git fetch --no-tags --depth=1 --filter=blob:none origin "$BASE"); then
+            python3 scripts/ci-paths.py "$BASE" --event "$EVENT" >> "$GITHUB_OUTPUT"
+          else
+            # A missing or unreachable base must select every check.
+            python3 scripts/ci-paths.py --event "$EVENT" --paths >> "$GITHUB_OUTPUT"
           fi
-          python3 scripts/ci-paths.py "$base" --event "$EVENT" >> "$GITHUB_OUTPUT"
       - name: Hash public v3 LM catalog
         id: lm
         run: echo "hash=$(python3 scripts/ci-lm-bundles.py --catalog-hash)" >> "$GITHUB_OUTPUT"
